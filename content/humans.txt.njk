@@ -1,0 +1,20 @@
+---
+permalink: /humans.txt
+eleventyExcludeFromCollections: true
+---
+
+/* TEAM */
+Site: {{ metadata.title }}
+Author: {{ metadata.author | default("Unknown") }}
+Source: {{ metadata.sourceUrl | default("N/A") }}
+
+/* Theme */
+Site: https://github.com/rhl-bthr/parchment
+Author: rhl-bthr
+Source: https://github.com/rhl-bthr/parchment
+
+
+/* SITE */
+Generator: {{ eleventy.generator }}
+Language: {{ metadata.language | default("en") }}
+Last build: {{ metadata.buildTime }}

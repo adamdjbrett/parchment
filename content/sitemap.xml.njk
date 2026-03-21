@@ -1,0 +1,17 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% set siteOrigin = metadata.url or "" %}
+{% for item in collections.all %}
+  {% if item.url and item.data.sitemapIgnore != true %}
+  {% set itemPath = item.url %}
+  <url>
+    <loc>{{ itemPath | absoluteUrl(siteOrigin) | xmlEscape }}</loc>
+    <lastmod>{% if item.data.dateUpdated %}{{ item.data.dateUpdated | dateToRfc3339 }}{% else %}{{ item.date | dateToRfc3339 }}{% endif %}</lastmod>
+  </url>
+  {% endif %}
+{% endfor %}
+</urlset>

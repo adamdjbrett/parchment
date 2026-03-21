@@ -1,0 +1,32 @@
+---
+permalink: /feed/feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  {% set siteOrigin = metadata.url or "" %}
+  {% set feedPath = "/feed/feed.xml" %}
+  {% set homePath = "/" %}
+  {% set posts = collections.posts or [] %}
+  {% set authorName = metadata.author or metadata.title %}
+  <title>{{ metadata.title | xmlEscape }}</title>
+  <subtitle>{{ (metadata.description or "Feed") | xmlEscape }}</subtitle>
+  <id>{{ feedPath | absoluteUrl(siteOrigin) | xmlEscape }}</id>
+  <link href="{{ feedPath | absoluteUrl(siteOrigin) | xmlEscape }}" rel="self" />
+  <link href="{{ homePath | absoluteUrl(siteOrigin) | xmlEscape }}" />
+  <updated>{% if posts[0] %}{{ posts[0].date | dateToRfc3339 }}{% else %}{{ metadata.buildTime }}{% endif %}</updated>
+  <author><name>{{ authorName | xmlEscape }}</name></author>
+  {% for post in posts %}
+    {% if loop.index <= 20 %}
+    {% set postPath = post.url %}
+  <entry>
+    <title>{{ (post.data.title or post.url) | xmlEscape }}</title>
+    <id>{{ postPath | absoluteUrl(siteOrigin) | xmlEscape }}</id>
+    <link href="{{ postPath | absoluteUrl(siteOrigin) | xmlEscape }}" />
+    <updated>{{ post.date | dateToRfc3339 }}</updated>
+    {% set postSummary = post.data.subtitle or post.data.description or post.templateContent or "" %}
+    <summary type="html">{{ postSummary | striptags | truncate(300) | xmlEscape }}</summary>
+  </entry>
+    {% endif %}
+  {% endfor %}
+</feed>

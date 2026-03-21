@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="{{ metadata.language | default: 'en' }}">
+
+{% include "head.liquid" %}
+
+<body>
+  <div class="container">
+    {% include "navbar.liquid" %}
+    <div class="page-title">
+      {{ page.title }}
+    </div>
+    <div class="content">
+      {{ content }}
+    </div>
+    {% include "footer.liquid" %}
+  </div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<div class="navbar">
+  <a class="site-title" href="/">{{ metadata.title }}</a>
+
+  <ul class="pull-right">
+    {% for x in metadata.navigation %}
+      <li class="pull-left">
+        <a href="{{ x.url }}">{{ x.label }}</a>
+        {% if forloop.last == false %}/{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+
+  <hr>
+</div>

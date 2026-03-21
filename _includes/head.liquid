@@ -1,0 +1,35 @@
+<head>
+  {% if page.title %}
+    {% assign title = page.title | append: " - " | append: metadata.title %}
+    {% assign desc = page.subtitle | default: page.description | default: metadata.subtitle %}
+  {% else %}
+    {% assign title = metadata.title %}
+    {% assign desc = metadata.subtitle %}
+  {% endif %}
+  {% assign favicon_location = metadata.icon | default: "/assets/favicon.ico" %}
+
+  <title>{{ title }}</title>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="keywords" content="blog, {{ metadata.author }}, {{ metadata.title }}">
+  <meta name="author" content="{{ metadata.author }}">
+  <meta name="generator" content="{{ eleventy.generator }}">
+
+  <meta name="description" content="{{ desc }}">
+  <link href="https://fonts.googleapis.com/css?family=Inconsolata:400,700" rel="stylesheet" type="text/css">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="icon" type="image/ico" href="{{ favicon_location }}">
+  <link rel="shortcut-icon" type="image/ico" href="{{ favicon_location }}">
+  <link rel="alternate" type="application/atom+xml" title="{{ metadata.title }}" href="/feed/feed.xml">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:image" content="{{ favicon_location }}">
+  <meta property="og:description" content="{{ desc }}">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ title }}">
+  <meta name="twitter:description" content="{{ desc }}">
+  <meta name="twitter:image" content="{{ favicon_location }}">
+</head>

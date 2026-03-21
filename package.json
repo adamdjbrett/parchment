@@ -1,0 +1,21 @@
+{
+  "name": "converted-eleventy-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Eleventy 3.1.5 site with Luxon date filters",
+  "scripts": {
+    "build": "ELEVENTY_ENV=production eleventy --config=eleventy.config.js",
+    "start": "ELEVENTY_ENV=development eleventy --config=eleventy.config.js --serve --incremental",
+    "clean": "rm -rf _site"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.5",
+    "@11ty/eleventy-plugin-rss": "^2.0.2",
+    "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.0",
+    "luxon": "^3.5.0"
+  }
+}

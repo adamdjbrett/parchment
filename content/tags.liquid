@@ -1,0 +1,22 @@
+---
+layout: base.liquid
+title: Tags
+permalink: /tags/index.html
+---
+{% if collections.tagList and collections.tagList.size > 0 %}
+  <ul>
+    {% for tag in collections.tagList %}
+      <li id="{{ tag }}">
+        <b>{{ tag }}</b>
+      </li>
+      {% assign taggedPosts = collections.posts | where_exp: "post", "post.data.tags contains tag" %}
+      {% for post in taggedPosts %}
+        {{ post.date | readableDate: "yyyy-MM-dd" }} &raquo; <a href="{{ post.url }}">{{ post.data.title }}</a>
+        <br>
+      {% endfor %}
+      <br>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No tags found.</p>
+{% endif %}

@@ -1,0 +1,18 @@
+{
+  "title": "Parchment",
+  "author": "pro-panda",
+  "subtitle": "The life of a frustrated engineer",
+  "description": "The life of a frustrated engineer",
+  "language": "en",
+  "url": "https://example.com",
+  "footerOnlyHomepage": true,
+  "footerUrl": "https://github.com/rhl-bthr",
+  "footerText": "Theme by rhl-bthr",
+  "profilePicture": "/assets/profile.png",
+  "icon": "/assets/favicon.ico",
+  "sourceUrl": "https://github.com/rhl-bthr/parchment",
+  "navigation": [
+    { "label": "About", "url": "/about/" },
+    { "label": "Resume", "url": "https://rahulbothra.com/cv.pdf" }
+  ]
+}
