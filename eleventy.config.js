@@ -57,7 +57,7 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addCollection("posts", (collectionApi) => {
     return collectionApi
-      .getFilteredByGlob("content/posts/**/*.{md,markdown,html,liquid,njk}")
+      .getFilteredByGlob("src/posts/**/*.{md,markdown,html,liquid,njk}")
       .filter((item) => item.data.published !== false)
       .sort((a, b) => b.date - a.date);
   });
@@ -65,7 +65,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addCollection("tagList", (collectionApi) => {
     const tags = new Set();
     const items = collectionApi
-      .getFilteredByGlob("content/posts/**/*.{md,markdown,html,liquid,njk}")
+      .getFilteredByGlob("src/posts/**/*.{md,markdown,html,liquid,njk}")
       .filter((item) => item.data.published !== false);
     for (const item of items) {
       for (const tag of item.data.tags || []) {
@@ -89,9 +89,7 @@ export default function (eleventyConfig) {
     htmlTemplateEngine: "liquid",
     dataTemplateEngine: "liquid",
     dir: {
-      input: "content",
-      includes: "../_includes",
-      data: "../_data",
+      input: "src",
       output: "_site"
     }
   };

@@ -15,11 +15,11 @@ A clean, single-column blog template running on Eleventy (11ty) 3.1.5 with Luxon
 
 * You can customize variables in `_data/metadata.json` and `css/*` files.
 
-* You can add pages in `content/`, e.g. `content/foo.md`.
+* You can add pages in `src/`, e.g. `src/foo.md`.
   It will then be accessible like
   `your.website.com/foo`.
 
-* To add posts, add your posts in `content/posts`. Follow
+* To add posts, add your posts in `src/posts`. Follow
   the naming convention `%yyyy-%mm-%dd-your-title-here.md`.
 
 * To add a profile picture, use class `profile-picture` around
